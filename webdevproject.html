@@ -1,0 +1,81 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static</title>
+</head>
+
+<body>
+    <h2>Static Methods in Javascript</h2>
+    <p id="hello"></p>
+    <p id="hi"></p>
+    <p id="welcome"></p>
+    <h2>Javascript Class Inheritance</h2>
+    <p id="details"></p>
+    <h2>Classes in Javascript</h2>
+    <p id="student1"></p>
+    <p id="student2"></p>
+    <script>
+        class Student {
+            constructor(name) {
+                this.studentname = name;
+            }
+            static hello() {
+                return "Hello!!!";
+            }
+            static welcome(x) {
+                return "Welcome " + x.studentname;
+            }
+            hi() {
+                return "Hi " + this.studentname;
+            }
+        }
+        myname = new Student("Ahmad");
+        document.getElementById("hello").innerHTML = Student.hello();
+        document.getElementById("hi").innerHTML = myname.hi();
+        document.getElementById("welcome").innerHTML = Student.welcome(myname);
+
+         class Car {
+            constructor(brand) {
+                    this.carname = brand;
+                }
+                present() {
+                    return "I have a " + this.carname;
+                }
+            }
+            class Model extends Car {
+                constructor(brand, mod) {
+                    super(brand);
+                    this.model = mod;
+                }
+                show() {
+                    return this.present() + ", it is a " + this.model;
+                }
+            }
+            let myCar = new Model("GWM", "Haval H6 PHEV");
+            document.getElementById("details").innerHTML = myCar.show();
+
+            class Students {
+                    constructor(name, year) {
+                        this.name = name;
+                        this.year = year;
+                    }
+
+                    age() {
+                        let date = new Date();
+                        return date.getFullYear() - this.year;
+                    }
+                }
+
+                let student1 = new Students("Ahmad", 2011);
+                document.getElementById("student1").innerHTML =
+                    "My name is " + student1.name + ". I born in " + student1.year + ". And my age is  " + student1.age();
+
+                let student2 = new Students("Eshaal", 2010);
+                document.getElementById("student2").innerHTML =
+                    "My name is " + student2.name + ". I born in " + student2.year + ". And my age is  " + student2.age();
+                
+    </script>
+</body>
+</html>
